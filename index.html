@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Creator</title>
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--card:#f6f8fa;--line:#dde2e8;--ink:#1b2430;--mute:#66727f;--acc:#0f8f78;--accx:#fff;--r:10px}
+body.dark{--bg:#0e1216;--panel:#151a20;--card:#1b222a;--line:#2a333d;--ink:#e8ecf0;--mute:#8d99a6;--acc:#4fd1b5;--accx:#06201a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,textarea{font:inherit;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center}
+.logo{background:var(--acc);color:var(--accx);border-radius:7px;padding:3px 7px;font-size:13px}
+.acts{display:flex;gap:10px}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.primary{background:var(--acc);color:var(--accx);border:0;border-radius:8px;padding:8px 18px;font-weight:600;cursor:pointer}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.app{display:grid;grid-template-columns:minmax(340px,450px) 1fr;height:calc(100vh - 56px)}
+.panel{background:var(--panel);border-inline-end:1px solid var(--line);overflow:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.card>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary b{background:var(--acc);color:var(--accx);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.card>.in{padding:0 14px 14px}
+label.l{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12px;color:var(--mute);margin:4px 0 0}
+.styles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.style{border:2px solid var(--line);background:var(--panel);border-radius:var(--r);padding:8px;cursor:pointer;text-align:start}
+.style b{display:block;font-size:13px}.style small{font-size:11px;color:var(--mute)}
+.style[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent)}
+.thumb{height:56px;border-radius:5px;background:#fff;position:relative;overflow:hidden;margin-bottom:7px;border:1px solid var(--line)}
+.thumb i{position:absolute;border-radius:2px}
+.colorrow{display:flex;gap:12px;align-items:center;margin-top:6px}
+input[type=color]{width:48px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--panel);outline:2px solid var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.seg button{flex:1;background:var(--panel);border:0;padding:7px 4px;cursor:pointer;border-inline-end:1px solid var(--line)}
+.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accx);font-weight:600}
+.photo{display:flex;gap:10px;align-items:center;margin-top:6px}
+.photo img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.btn{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+.tools{display:flex;gap:6px;align-items:center;position:sticky;top:-14px;z-index:2;background:var(--card);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:4px;flex-wrap:wrap}
+.tools button{width:32px;height:30px;background:var(--panel);border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.tools span{font-size:12px;color:var(--mute)}
+.draft{display:flex;gap:8px;align-items:end;margin-top:8px}
+.cs{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px;background:var(--panel)}
+.cs .hd{display:flex;gap:8px}.cs textarea{min-height:60px;margin-top:6px}
+.stage{overflow:auto;padding:24px}
+.empty{color:var(--mute);text-align:center;margin-top:28vh}
+
+.cv{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:14mm;box-shadow:0 4px 24px rgba(0,0,0,.25);color:#222;font-size:var(--fs,10.5pt);line-height:1.4;zoom:var(--z,1)}
+.cv h1{margin:0}.cv h3{margin:0 0 .25em;font-size:1.05em}
+.cv ul{margin:.15em 0 0;padding-inline-start:1.5em}.cv p{margin:.15em 0}
+.cv .item{margin-bottom:.8em;break-inside:avoid}.cv .sec{margin-bottom:1.3em}
+.cv img.ph{object-fit:cover;display:block}
+.t-classic{font-family:Georgia,"Times New Roman",serif}
+.t-classic header{text-align:center;border-bottom:2px solid var(--sc);padding-bottom:.8em;margin-bottom:1.2em}
+.t-classic h1{font-size:2.5em;color:var(--hc);letter-spacing:.5px}
+.t-classic .title{font-style:italic;color:#555}
+.t-classic .contact{font-size:.9em;color:#444;margin-top:.4em}
+.t-classic .ph{width:30mm;height:30mm;border-radius:50%;margin:0 auto .6em}
+.t-classic h2{font-size:1.15em;color:var(--hc);border-bottom:1px solid var(--sc);margin:0 0 .4em;padding-bottom:.15em}
+.t-modern{display:grid;grid-template-columns:62mm 1fr;gap:8mm;padding:0}
+.t-modern aside{background:var(--sc);color:var(--sx);padding:12mm 7mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.t-modern main{padding:12mm 10mm 12mm 0}
+.t-modern .ph{width:100%;height:48mm;margin-bottom:.8em;border-radius:4px}
+.t-modern h1{font-size:2em;line-height:1.1;margin-bottom:.1em}
+.t-modern .title{opacity:.85;margin-bottom:1em}
+.t-modern aside h2{font-size:1em;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 40%,transparent);margin:1.2em 0 .4em;padding-bottom:.15em}
+.t-modern main h2{font-size:1.15em;color:var(--hc);border-bottom:2px solid var(--sc);margin:0 0 .4em;padding-bottom:.15em}
+.t-modern aside p,.t-modern aside li{font-size:.92em;word-break:break-word}
+.t-minimal{font-family:"Helvetica Neue",Arial,sans-serif}
+.t-minimal header{display:flex;gap:14px;align-items:center;margin-bottom:1.4em}
+.t-minimal .ph{width:26mm;height:26mm;border-radius:6px}
+.t-minimal h1{font-size:2.3em;font-weight:400;color:var(--hc)}
+.t-minimal .title{color:#777}.t-minimal .contact{font-size:.9em;color:#555}
+.t-minimal h2{font-size:.9em;font-weight:700;letter-spacing:1.5px;color:var(--hc);margin:0}
+.t-minimal .sec{display:grid;grid-template-columns:30mm 1fr;gap:6mm;border-top:2px solid var(--sc);padding-top:.8em}
+
+.kv{display:grid;grid-template-columns:36mm 1fr;gap:.25em 1em;margin:.1em 0}
+.kv dt{color:#555;font-weight:600}.kv dd{margin:0}
+.t-banded{font-family:Georgia,"Times New Roman",serif;border:2px solid var(--sc);padding:11mm}
+.t-banded header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:.9em}
+.t-banded h1{font-size:2.1em;color:var(--hc);margin-bottom:.25em}
+.t-banded .contact p{font-weight:600;font-size:.9em;margin:0}
+.t-banded .ph{width:28mm;height:34mm;border-radius:3px;flex:none}
+.t-banded .pos{border-bottom:3px double var(--sc);padding-bottom:.5em;margin-bottom:1em}
+.t-banded h2{background:color-mix(in srgb,var(--sc) 16%,#fff);border-inline-start:4px solid var(--sc);color:var(--hc);font-size:1em;margin:0 0 .5em;padding:.25em .6em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.t-banded .sec{margin-bottom:1.1em}.t-banded .sec p{text-align:justify}
+@media (max-width:900px){.app{display:block;height:auto}.panel{overflow:visible}.stage{padding:10px}}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff}.bar,.panel{display:none}.app{display:block;height:auto}.stage{padding:0;overflow:visible}
+  .cv{box-shadow:none;margin:0;width:auto;min-height:0;padding:0;zoom:1!important}
+  .t-modern aside{padding:8mm 6mm}.t-modern main{padding:8mm 0}
+  .cv.t-banded{padding:7mm}
+}
+</style>
+</head>
+<body class="dark">
+<header class="bar">
+  <div class="brand"><span class="logo">CV</span>Creator</div>
+  <div class="acts"><button class="ghost" id="sample" type="button">Sample data</button><button class="ghost" id="clear" type="button">Clear all</button><button class="ghost" id="theme">Light mode</button><button class="primary" id="go" disabled title="Choose a style first">Create PDF</button></div>
+</header>
+<div class="app">
+<form class="panel" onsubmit="return false">
+
+<details class="card" open><summary><b>1</b>Choose a style</summary><div class="in">
+  <div class="styles" id="styles">
+    <button type="button" class="style" data-t="classic" aria-pressed="false"><div class="thumb"><i style="left:25%;right:25%;top:8px;height:5px;background:#333"></i><i style="left:35%;right:35%;top:17px;height:2px;background:#aaa"></i><i style="left:8px;right:8px;top:24px;height:1px;background:#333"></i><i style="left:8px;right:35%;top:30px;height:2px;background:#bbb"></i><i style="left:8px;right:20%;top:36px;height:2px;background:#bbb"></i><i style="left:8px;right:40%;top:42px;height:2px;background:#bbb"></i></div><b>Classic</b><small>Serif, centered</small></button>
+    <button type="button" class="style" data-t="modern" aria-pressed="false"><div class="thumb"><i style="left:0;top:0;bottom:0;width:32%;background:#1f3d52"></i><i style="left:40%;right:8px;top:8px;height:5px;background:#333"></i><i style="left:40%;right:8px;top:20px;height:2px;background:#bbb"></i><i style="left:40%;right:25%;top:26px;height:2px;background:#bbb"></i><i style="left:40%;right:12%;top:36px;height:2px;background:#bbb"></i><i style="left:40%;right:30%;top:42px;height:2px;background:#bbb"></i></div><b>Modern</b><small>Color sidebar</small></button>
+    <button type="button" class="style" data-t="minimal" aria-pressed="false"><div class="thumb"><i style="left:8px;top:7px;width:45%;height:5px;background:#555"></i><i style="left:8px;right:8px;top:19px;height:1px;background:#444"></i><i style="left:8px;top:25px;width:18%;height:2px;background:#888"></i><i style="left:36%;right:12px;top:25px;height:2px;background:#bbb"></i><i style="left:8px;right:8px;top:34px;height:1px;background:#444"></i><i style="left:8px;top:40px;width:18%;height:2px;background:#888"></i><i style="left:36%;right:25%;top:40px;height:2px;background:#bbb"></i></div><b>Minimal</b><small>Clean, light</small></button>
+    <button type="button" class="style" data-t="banded" aria-pressed="false"><div class="thumb"><i style="left:4px;right:4px;top:4px;bottom:4px;border:1.5px solid #1f3d52"></i><i style="left:10px;top:10px;width:40%;height:5px;background:#333"></i><i style="left:10px;right:10px;top:21px;height:3px;border-bottom:2px double #333"></i><i style="left:10px;right:10px;top:27px;height:6px;background:#c9d6e8"></i><i style="left:10px;right:30%;top:36px;height:2px;background:#bbb"></i><i style="left:10px;right:20%;top:41px;height:2px;background:#bbb"></i></div><b>Banded</b><small>Framed, shaded bars</small></button>
+  </div>
+</div></details>
+
+<details class="card" open><summary><b>2</b>Look</summary><div class="in">
+  <label class="l">Main color (headings and other colors are matched automatically)</label>
+  <div class="colorrow"><input type="color" id="color" value="#1f3d52" aria-label="Main color"><div class="sw" id="sw"></div></div>
+  <label class="l">Text size</label>
+  <div class="seg" id="fs"><button type="button" data-v="9.5pt" aria-pressed="false">Small</button><button type="button" data-v="10.5pt" aria-pressed="true">Medium</button><button type="button" data-v="11.5pt" aria-pressed="false">Large</button><button type="button" data-v="12.5pt" aria-pressed="false">X-Large</button></div>
+  <label style="display:block;margin-top:12px"><input type="checkbox" id="rtl"> Right-to-left (Arabic)</label>
+</div></details>
+
+<details class="card" open><summary><b>3</b>Details</summary><div class="in">
+  <div class="row"><div><label class="l" for="name">Full name</label><input type="text" id="name"></div><div><label class="l" for="title">Job title</label><input type="text" id="title"></div></div>
+  <div class="row"><div><label class="l" for="phone">Phone</label><input type="tel" id="phone"></div><div><label class="l" for="email">Email</label><input type="email" id="email"></div></div>
+  <label class="l" for="address">Address</label><input type="text" id="address">
+  <label class="l" for="position">Position looking for (optional)</label><input type="text" id="position">
+  <label class="l" for="extra">Other (nationality, LinkedIn, etc.)</label><input type="text" id="extra">
+  <label class="l">Personal photo (optional)</label>
+  <div class="photo"><label class="btn">Upload photo<input type="file" id="photo" accept="image/*" hidden></label><img id="thumbimg" alt="" hidden><button type="button" class="btn" id="rmPhoto" hidden>Remove</button></div>
+</div></details>
+
+<details class="card" open><summary><b>4</b>Content</summary><div class="in">
+  <div class="tools"><button type="button" data-m="*" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-m="_" title="Italic (Ctrl+I)"><i>I</i></button><button type="button" data-m="__" title="Underline (Ctrl+U)"><u>U</u></button><span>or type *bold* _italic_ __underline__</span></div>
+  <label class="l" for="summary">Profile summary</label><textarea id="summary"></textarea>
+  <div class="draft"><div><label class="l" for="years" style="margin-top:0">Years of experience</label><input type="text" id="years" size="3" inputmode="numeric"></div><button type="button" class="btn" id="draft">Draft summary</button></div>
+  <p class="hint">Uses your job title and skills. Click again for another version.</p>
+  <label class="l" for="personal">Personal information</label><textarea id="personal" placeholder="Nationality: Bangladesh&#10;Date of Birth: 25/01/1971&#10;Marital Status: Married"></textarea>
+  <p class="hint">One per line as Label: value. Extra sections do the same when every line has a colon.</p>
+  <label class="l" for="experience">Experience</label><textarea id="experience" placeholder="Sales Executive, ABC Trading, 2019–2023&#10;- Managed 40 accounts&#10;- Grew revenue 18%&#10;&#10;Assistant, XYZ LLC, 2017–2019&#10;- Handled client calls"></textarea>
+  <p class="hint">Blank line between entries. First line is the heading; other lines become bullets.</p>
+  <label class="l" for="education">Education</label><textarea id="education" placeholder="BBA, Dubai University, 2017"></textarea>
+  <label class="l" for="skills">Skills (comma or new line)</label><textarea id="skills"></textarea>
+  <label class="l" for="languages">Languages (comma or new line)</label><textarea id="languages"></textarea>
+</div></details>
+
+<details class="card"><summary><b>5</b>Extra sections</summary><div class="in">
+  <div id="custom"></div>
+  <button type="button" class="btn" id="addsec" style="margin-top:8px">+ Add section</button>
+  <p class="hint">Driving license, certificates, references, anything else.</p>
+</div></details>
+</form>
+<main class="stage" id="stage"><div id="out"><p class="empty">Choose a style to see your CV here.</p></div></main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let tpl=null,photo=null,fs='10.5pt',last=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>s.replace(/__([^_\n]+)__/g,'<u>$1</u>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|[\s(>])_([^_\n]+)_(?=[\s).,;:!?<]|$)/g,'$1<i>$2</i>');
+const f=t=>fmt(esc(t));
+const val=id=>$(id).value.trim();
+const list=s=>s.split(/[,\n،]/).map(x=>x.trim()).filter(Boolean);
+const kvRe=/^([^:]{1,32}):\s*(.+)$/;
+function kvText(t){const L=t.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(L.length&&L.every(l=>kvRe.test(l)))return `<dl class="kv">${L.map(l=>{const m=l.match(kvRe);return `<dt>${f(m[1])}</dt><dd>${f(m[2])}</dd>`}).join('')}</dl>`;
+  return `<p>${f(t).replace(/\n/g,'<br>')}</p>`;}
+const strip=l=>l.replace(/^(?:[-•*])\s+/,'');
+
+function blocks(text){
+  return text.split(/\n\s*\n/).map(b=>b.split('\n').map(l=>l.trim()).filter(Boolean)).filter(b=>b.length)
+    .map(([h,...r])=>`<div class="item"><h3>${f(strip(h))}</h3>${r.length?`<ul>${r.map(l=>`<li>${f(strip(l))}</li>`).join('')}</ul>`:''}</div>`).join('');
+}
+const sec=(h,b)=>b?`<section class="sec"><h2>${esc(h)}</h2><div>${b}</div></section>`:'';
+
+/* automatic palette from one color */
+const lum=c=>{const g=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*g(c[0])+.7152*g(c[1])+.0722*g(c[2])};
+const cr=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+function palette(hex){
+  const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16));
+  let h=c.slice(),n=0;
+  while(cr(1,lum(h))<4.5&&n++<40)h=h.map(v=>Math.floor(v*.93));
+  const L=lum(c);
+  return{sc:hex,hc:`rgb(${h})`,sx:cr(1,L)>=cr(L,.006)?'#fff':'#111'};
+}
+
+function build(){
+  const contact=[val('phone'),val('email'),val('address'),val('extra')].filter(Boolean);
+  const name=f(val('name')),title=f(val('title'));
+  const sum=val('summary')?`<p>${f(val('summary')).replace(/\n/g,'<br>')}</p>`:'';
+  const exp=blocks(val('experience')),edu=blocks(val('education'));
+  const sk=list(val('skills')),lg=list(val('languages'));
+  const ph=photo?`<img class="ph" src="${photo}" alt="">`:'';
+  const ul=a=>a.length?`<ul>${a.map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:'';
+  const dir=$('rtl').checked?'rtl':'ltr';
+  const cs=[...document.querySelectorAll('.cs')].map(d=>[d.querySelector('input').value.trim(),d.querySelector('textarea').value.trim()]).filter(x=>x[1]).map(([t,b])=>[t||'Additional',kvText(b)]);
+  const pos=val('position'),per=val('personal')?kvText(val('personal')):'',ttl=title||(pos&&tpl!=='banded'?f(pos):'');
+  let inner;
+  if(tpl==='modern'){
+    inner=`<aside>${ph}<h1>${name}</h1><div class="title">${ttl}</div>
+      ${contact.length?`<section><h2>Contact</h2>${contact.map(c=>`<p>${f(c)}</p>`).join('')}</section>`:''}
+      ${sk.length?`<section><h2>Skills</h2>${ul(sk)}</section>`:''}${lg.length?`<section><h2>Languages</h2>${ul(lg)}</section>`:''}</aside>
+      <main>${sec('Profile',sum)}${sec('Personal Information',per)}${sec('Experience',exp)}${sec('Education',edu)}${cs.map(([t,b])=>sec(t,b)).join('')}</main>`;
+  }else{
+    const cl=contact.map(f).join(tpl==='classic'?' &nbsp;|&nbsp; ':' &nbsp;·&nbsp; ');
+    const H=h=>tpl==='banded'?({Profile:'Objectives',Experience:'Work Experience',Skills:'Other Skills'}[h]||h):h;
+    const w=(h,b)=>b?(tpl==='minimal'?`<section class="sec"><h2>${esc(H(h).toUpperCase())}</h2><div>${b}</div></section>`:sec(H(h),b)):'';
+    const skb=sk.length?(tpl==='banded'?ul(sk):f(sk.join(' • '))):'',lgb=lg.length?f(lg.join(' • ')):'';
+    let head;
+    if(tpl==='banded')head=`<header><div><h1>${name}</h1><div class="contact">${contact.map(c=>`<p>${f(c)}</p>`).join('')}</div></div>${ph}</header>${pos?`<div class="pos">Position looking for: <b><i>${f(pos)}</i></b></div>`:''}`;
+    else if(tpl==='classic')head=`<header>${ph}<h1>${name}</h1><div class="title">${ttl}</div><div class="contact">${cl}</div></header>`;
+    else head=`<header>${ph}<div><h1>${name}</h1><div class="title">${ttl}</div><div class="contact">${cl}</div></div></header>`;
+    const core=w('Profile',sum)+w('Personal Information',per)+w('Experience',exp)+w('Education',edu);
+    const csh=cs.map(([t,b])=>w(t,b)).join('');
+    inner=head+core+(tpl==='banded'?csh+w('Skills',skb)+w('Languages',lgb):w('Skills',skb)+w('Languages',lgb)+csh);
+  }
+  const p=palette($('color').value);
+  $('out').innerHTML=`<div class="cv t-${tpl}" dir="${dir}" style="--hc:${p.hc};--sc:${p.sc};--sx:${p.sx};--fs:${fs}">${inner}</div>`;
+  fit();
+}
+const refresh=()=>{if(tpl)build()};
+function fit(){const z=Math.min(1,($('stage').clientWidth-48)/794);document.documentElement.style.setProperty('--z',z.toFixed(3));}
+addEventListener('resize',fit);
+
+/* style, size, theme */
+$('styles').addEventListener('click',e=>{const b=e.target.closest('.style');if(!b)return;tpl=b.dataset.t;
+  document.querySelectorAll('.style').forEach(x=>x.setAttribute('aria-pressed',x===b));$('go').disabled=false;$('go').title='';build();});
+$('fs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fs=b.dataset.v;
+  document.querySelectorAll('#fs button').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh();});
+$('theme').addEventListener('click',()=>{const d=document.body.classList.toggle('dark');$('theme').textContent=d?'Light mode':'Dark mode';});
+
+/* colors */
+const PRESETS=['#1f3d52','#000000','#1f5f8b','#0f766e','#166534','#7c2d12','#9f1239','#6d28d9','#374151','#b45309'];
+function mark(){document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.title===$('color').value));}
+PRESETS.forEach(c=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.title=c;b.setAttribute('aria-label',c);
+  b.addEventListener('click',()=>{$('color').value=c;mark();refresh();});$('sw').appendChild(b);});
+$('color').addEventListener('input',()=>{mark();refresh();});mark();
+
+/* inputs */
+document.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea,#rtl').forEach(el=>el.addEventListener('input',refresh));
+$('photo').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();
+  r.onload=()=>{photo=r.result;$('thumbimg').src=photo;$('thumbimg').hidden=false;$('rmPhoto').hidden=false;refresh()};r.readAsDataURL(fl);});
+$('rmPhoto').addEventListener('click',()=>{photo=null;$('photo').value='';$('thumbimg').hidden=true;$('rmPhoto').hidden=true;refresh()});
+
+/* extra sections */
+$('addsec').addEventListener('click',()=>{const d=document.createElement('div');d.className='cs';
+  d.innerHTML='<div class="hd"><input type="text" placeholder="Title, e.g. Driving license"><button type="button" class="btn rm">Remove</button></div><textarea placeholder="Details"></textarea>';
+  $('custom').appendChild(d);d.querySelector('input').focus();});
+$('custom').addEventListener('input',refresh);
+$('custom').addEventListener('click',e=>{if(e.target.classList.contains('rm')){e.target.closest('.cs').remove();refresh();}});
+
+/* formatting: buttons + shortcuts */
+document.addEventListener('focusin',e=>{if(e.target.tagName==='TEXTAREA')last=e.target;});
+function wrapSel(m){const t=last;if(!t)return;const a=t.selectionStart,b=t.selectionEnd,v=t.value;
+  t.value=v.slice(0,a)+m+v.slice(a,b)+m+v.slice(b);t.focus();t.setSelectionRange(a+m.length,b+m.length);t.dispatchEvent(new Event('input',{bubbles:true}));}
+document.querySelector('.tools').addEventListener('mousedown',e=>e.preventDefault());
+document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b)wrapSel(b.dataset.m);});
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='TEXTAREA'||!(e.ctrlKey||e.metaKey))return;
+  const m={b:'*',i:'_',u:'__'}[e.key.toLowerCase()];if(m){e.preventDefault();last=e.target;wrapSel(m);}});
+
+/* summary drafter */
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.slice(-1);let si=0;
+$('draft').addEventListener('click',()=>{
+  const t=val('title').replace(/[*_]/g,'')||'Professional',y=parseInt($('years').value)||0,sk=join(list(val('skills').replace(/[*_]/g,'')).slice(0,4));
+  const yrs=y?` with ${y}+ years of experience`:'';
+  const v=[`${t}${yrs}${sk?`, skilled in ${sk}`:''}. Reliable, detail-oriented and committed to delivering quality work on time. Looking to contribute to a growing team.`,
+    `Motivated ${t}${yrs}. ${sk?`Strong background in ${sk}. `:''}Quick learner who works well independently and in a team, with a focus on results and clear communication.`,
+    `Results-driven ${t}${yrs}${sk?` specializing in ${sk}`:''}. Known for strong work ethic, adaptability and a customer-first approach. Eager to take on new challenges.`];
+  $('summary').value=v[si++%3];refresh();});
+
+/* sample + clear */
+function setAll(v){Object.entries(v).forEach(([k,x])=>{$(k).value=x});}
+function resetCustom(){$('custom').innerHTML='';}
+function dropPhoto(){photo=null;$('photo').value='';$('thumbimg').hidden=true;$('rmPhoto').hidden=true;}
+$('sample').addEventListener('click',()=>{
+  if(!tpl)document.querySelector('[data-t=banded]').click();
+  resetCustom();dropPhoto();
+  setAll({name:'Omar Khalid Rahman',title:'',position:'Driver',phone:'050 123 4567',email:'omar.rahman@example.com',address:'Mussafah, Abu Dhabi, UAE',extra:'',years:'6',
+    summary:'Reliable and *safety-focused* driver with 6+ years of experience in passenger and delivery driving across the UAE. Known for punctuality, clear communication and a clean driving record.',
+    personal:'Nationality: Pakistan\nDate of Birth: 14/03/1988\nGender: Male\nMarital Status: Married\nLanguages: Urdu, Hindi, English, Arabic (basic)\nVisa Status: *Active*',
+    experience:'Company Driver, Al Noor Logistics, Abu Dhabi, 2021–Present\n- Daily deliveries across Abu Dhabi and Dubai\n- Maintained vehicle logs and routine checks\n\nPersonal Driver, Private Family, Dubai, 2018–2021\n- School runs and airport transfers\n- Zero accidents in 3 years',
+    education:'Secondary School Certificate, Lahore, 2005',
+    skills:'Route planning, Vehicle maintenance basics, Customer service, Time management, Works under pressure',languages:'Urdu, Hindi, English, Arabic'});
+  $('addsec').click();const c=document.querySelector('.cs');
+  c.querySelector('input').value='Driving License';
+  c.querySelector('textarea').value='No: 1234567\nDate of Issue: 12/05/2022\nDate of Expiry: 11/05/2032\nCategory: Light Vehicle';
+  refresh();});
+$('clear').addEventListener('click',()=>{
+  if(!confirm('Clear everything you entered?'))return;
+  document.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea').forEach(el=>el.value='');
+  resetCustom();dropPhoto();$('rtl').checked=false;si=0;refresh();});
+
+/* PDF */
+$('go').addEventListener('click',()=>{if(!tpl)return;build();const o=document.title;
+  document.title=(val('name')||'CV').replace(/[^\w\u0600-\u06FF ]/g,'')+' - CV';print();document.title=o;});
+</script>
+</body>
+</html>
